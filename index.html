@@ -17,7 +17,7 @@
   <!-- Fuentes -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Lora:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- html2canvas para descargar pases -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -32,7 +32,7 @@
     html, body {
       width: 100%;
       height: 100%;
-      background: #FCFAF4;
+      background-color: #FFFFFF;
       font-family: 'Cinzel', serif;
       display: flex;
       justify-content: center;
@@ -47,8 +47,8 @@
       height: 100vh;
       height: 100dvh;
       position: relative;
-      background: #FCFAF4;
-      box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+      background-color: #FFFFFF;
+      box-shadow: 0 0 30px rgba(0,0,0,0.15);
       overflow: hidden;
       --bg-y: 0%;
     }
@@ -221,6 +221,538 @@
       pointer-events: none;
     }
 
+    /* FORMULARIO RSVP EN AZUL MARINO */
+    .rsvp-container-wrapper {
+      width: 100%;
+      padding: 25px 15px 40px;
+      display: flex;
+      justify-content: center;
+      line-height: normal;
+      font-family: 'Montserrat', sans-serif;
+      color: #0A2240;
+    }
+
+    .tarjeta-asistencia.formulario-simple {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #0A2240;
+      border-radius: 20px;
+      padding: 28px 22px;
+      box-shadow: 0 12px 35px rgba(10, 34, 64, 0.15);
+    }
+
+    .grupo-rsvp {
+      margin-bottom: 22px;
+    }
+
+    .etiqueta-rsvp {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      color: #0A2240;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .formulario-simple input[type="text"] {
+      width: 100%;
+      padding: 14px 15px;
+      border-radius: 12px;
+      border: 1px solid #b8c4d4;
+      background: #f8fafc;
+      outline: none;
+      font-family: 'Montserrat', sans-serif;
+      color: #0A2240;
+      font-size: 14px;
+      margin-bottom: 0;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .formulario-simple input[type="text"]:focus {
+      border-color: #0A2240;
+      box-shadow: 0 0 8px rgba(10, 34, 64, 0.25);
+    }
+
+    .formulario-simple .opciones {
+      display: flex;
+      gap: 12px;
+    }
+
+    .formulario-simple .opcion {
+      flex: 1;
+    }
+
+    .formulario-simple .opcion input {
+      display: none;
+    }
+
+    .formulario-simple .opcion label {
+      display: block;
+      text-align: center;
+      padding: 13px 8px;
+      border: 1px solid #b8c4d4;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 12px;
+      background: #f8fafc;
+      color: #0A2240;
+      transition: .2s;
+    }
+
+    .formulario-simple .opcion input:checked + label {
+      background: #0A2240;
+      border-color: #0A2240;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .formulario-simple .boton-confirmar {
+      width: 100%;
+      border: 0;
+      border-radius: 30px;
+      padding: 16px;
+      background: #0A2240;
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      box-shadow: 0 4px 14px rgba(10, 34, 64, 0.3);
+      transition: all .2s ease;
+      letter-spacing: .3px;
+      outline: none;
+    }
+
+    .formulario-simple .boton-confirmar:hover {
+      background: #06162b;
+    }
+
+    .formulario-simple .boton-confirmar:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .formulario-simple .mensaje-rsvp {
+      display: none;
+      text-align: center;
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 12px;
+      background: #f0f4f8;
+      border: 1px solid #0A2240;
+      color: #0A2240;
+      line-height: 1.5;
+      font-size: 13.5px;
+    }
+
+    .formulario-simple .mensaje-rsvp.visible {
+      display: block;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-section, .envelope-card, .envelope-container::after {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at top, #fffaf7 0%, #f4e5df 45%, #ead7cf 100%);
+      font-family: 'Cinzel', serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .mobile-screen {
+      width: 100%;
+      max-width: 430px;
+      height: 100vh;
+      height: 100dvh;
+      position: relative;
+      background: transparent;
+      box-shadow: 0 0 30px rgba(90, 37, 37, 0.15);
+      overflow: hidden;
+    }
+
+    .invitation-wrapper {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      z-index: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      background: transparent;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      scroll-behavior: smooth;
+      padding: 20px 10px 50px 10px;
+    }
+
+    .invitation-wrapper::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    /* FORMULARIO RSVP */
+    .rsvp-container {
+      width: 100%;
+      padding: 10px 10px 40px 10px;
+      background: transparent;
+      font-family: 'Montserrat', sans-serif;
+      color: #5a2525;
+    }
+
+    .rsvp-tarjeta {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(5px);
+      border: 1px solid #c9a24e;
+      border-radius: 20px;
+      padding: 25px 20px;
+      box-shadow: 0 15px 45px rgba(90, 37, 37, 0.15);
+    }
+
+    .tarjeta-integrante {
+      background: #fffaf5;
+      border: 1px solid #d8c0ad;
+      border-radius: 15px;
+      padding: 16px;
+      margin-bottom: 15px;
+    }
+
+    .tarjeta-integrante .titulo-integrante {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      color: #c9a24e;
+      font-weight: 600;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .rsvp-container input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #d8c0ad;
+      background: #ffffff;
+      outline: none;
+      font-family: 'Montserrat', sans-serif;
+      color: #5a2525;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .rsvp-container input[type="text"]:focus {
+      border-color: #c9a24e;
+      box-shadow: 0 0 6px rgba(201, 162, 78, 0.3);
+    }
+
+    .opciones { display: flex; gap: 10px; }
+    .opcion { flex: 1; }
+    .opcion input { display: none; }
+    .opcion label {
+      display: block;
+      text-align: center;
+      padding: 10px 5px;
+      border: 1px solid #d8c0ad;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 12px;
+      background: #ffffff;
+      transition: .2s;
+    }
+
+    .opcion input:checked + label {
+      background: #6f4e37;
+      border-color: #6f4e37;
+      color: #ffffff;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .boton-rsvp {
+      width: 100%;
+      border: 0;
+      border-radius: 30px;
+      padding: 16px;
+      background: #6f4e37;
+      color: white;
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 15px;
+      box-shadow: 0 4px 12px rgba(111, 78, 55, 0.25);
+      outline: none;
+    }
+
+    .boton-rsvp:hover { background: #5c3d2e; }
+    .boton-rsvp:disabled { opacity: .6; cursor: not-allowed; }
+
+    .mensaje-rsvp {
+      display: none;
+      text-align: center;
+      margin-top: 10px;
+      padding: 15px;
+      border-radius: 12px;
+      background: #fff7f2;
+      border: 1px solid #d9bda8;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .mensaje-rsvp.visible { display: block; }
+
+    .lista-pases { display: none; margin-top: 25px; }
+    .lista-pases.visible { display: block; }
+
+    .tarjeta-pase-individual { margin-bottom: 30px; }
+
+    .contenido-pase {
+      position: relative;
+      width: 100%;
+      padding: 35px 20px 25px;
+      text-align: center;
+      border: 2px solid #c9a24e;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #fffdf9 0%, #faf0e8 50%, #f3e3da 100%);
+      box-shadow: 0 10px 30px rgba(128, 72, 89, 0.12);
+    }
+
+    .pase-adorno { font-size: 20px; color: #c9a24e; margin-bottom: 5px; }
+
+    .pase-titulo {
+      font-family: 'Cormorant Garamond', serif;
+      color: #c9a24e;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin: 0 0 10px;
+    }
+
+    .pase-linea { width: 80px; height: 1px; background: #c9a24e; margin: 0 auto 20px; }
+
+    .pase-nombre {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: #5a2525;
+      margin: 10px 0 5px;
+    }
+
+    .pase-indicador {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 16px;
+      background: #6f4e37;
+      color: #ffffff;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .pase-intransferible {
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px dashed #d8c0ad;
+      font-size: 11px;
+      color: #8c5d5d;
+      font-style: italic;
+      line-height: 1.4;
+    }
+
+    .boton-descargar {
+      width: 100%;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 20px;
+      margin-top: 12px;
+      background: #6f4e37;
+      color: #fffaf2;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .boton-descargar:hover { background: #5c3d2e; }
+
+    /* SECCIÓN RECUPERAR PASE */
+    .recuperar-container {
+      margin-top: 35px;
+      padding-top: 25px;
+      border-top: 1px dashed #c9a24e;
+      text-align: center;
+    }
+
+    .recuperar-titulo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #c9a24e;
+      margin-bottom: 6px;
+    }
+
+    .recuperar-subtitulo {
+      font-size: 12.5px;
+      color: #6f4e37;
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+
+    .btn-secundario {
+      background: transparent;
+      border: 1px solid #6f4e37;
+      color: #6f4e37;
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 1px;
+      padding: 12px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      width: 100%;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-secundario:hover {
+      background: #6f4e37;
+      color: #ffffff;
+    }
+
+    .btn-secundario:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  
+
+    /* Ajustes de integración con la paleta de la invitación */
+    html, body { background: #FCFAF4; }
+    .mobile-screen { background: #FCFAF4; }
+    .rsvp-container { color: #45433D; }
+    .rsvp-tarjeta {
+      background: rgba(252,250,244,.97);
+      border: 1px solid #767B39;
+      border-radius: 4px;
+      box-shadow: 0 12px 32px rgba(60,55,35,.12);
+    }
+    .tarjeta-integrante {
+      background: #fffdf8;
+      border: 1px solid #D8CFC0;
+      border-radius: 4px;
+    }
+    .tarjeta-integrante .titulo-integrante,
+    .recuperar-titulo { color: #C85555; }
+    .rsvp-container input[type="text"] {
+      border: 1px solid #B8B39E;
+      border-radius: 2px;
+      color: #45433D;
+      background: #fffefa;
+    }
+    .rsvp-container input[type="text"]:focus {
+      border-color: #767B39;
+      box-shadow: 0 0 0 2px rgba(118,123,57,.12);
+    }
+    .opcion label {
+      border: 1px solid #B8B39E;
+      border-radius: 2px;
+      color: #45433D;
+      background: #fffefa;
+    }
+    .opcion input:checked + label {
+      background: #767B39;
+      border-color: #767B39;
+      color: #fff;
+    }
+    .boton-rsvp {
+      border-radius: 2px;
+      background: #C85555;
+      box-shadow: none;
+      color: #fff;
+    }
+    .boton-rsvp:hover { background: #A94343; }
+    .mensaje-rsvp {
+      background: #FDF0EC;
+      border: 1px solid #F7BCB0;
+      border-radius: 3px;
+      color: #514943;
+    }
+    .contenido-pase {
+      border: 2px solid #767B39;
+      border-radius: 4px;
+      background: linear-gradient(145deg,#fffefa 0%,#FDF4EE 55%,#F7E7E0 100%);
+      color: #45433D;
+    }
+    .pase-titulo, .pase-adorno { color: #C85555; }
+    .pase-linea { background: #EAA624; }
+    .pase-nombre { color: #767B39; }
+    .boton-descargar {
+      background: #767B39;
+      border-radius: 2px;
+    }
+    .recuperar-container { border-top: 1px dashed #EAA624; }
+    .recuperar-subtitulo { color: #69634F; }
+    .btn-secundario {
+      background: transparent;
+      border: 1px solid #767B39;
+      color: #767B39;
+      border-radius: 2px;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .btn-secundario:hover { background: #767B39; color: #fff; }
+    .ubicaciones-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 18px 28px;
+      background: transparent;
+    }
+    .boton-ubicacion {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 190px;
+      padding: 10px 18px;
+      border: 1px solid #242424;
+      border-radius: 0;
+      background: transparent;
+      color: #242424;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 1.2px;
+    }
+    .boton-ubicacion:active { background: rgba(0,0,0,.06); }
+    .rsvp-container-wrapper { padding: 10px 10px 36px; }
+    @media (min-width: 380px) {
+      .ubicaciones-row { flex-direction: row; justify-content: center; flex-wrap: wrap; }
+      .boton-ubicacion { min-width: 0; }
+    }
+
+
     /* Botones superpuestos sobre la imagen de ceremonia y recepción */
     .seccion-frase { position: relative; }
     .boton-ubicacion {
@@ -244,11 +776,11 @@
       white-space: nowrap;
       transform: translate(-50%, -50%);
     }
-    .boton-ubicacion:active { background: rgba(0,0,0,.06); }
+    /* Posiciones relativas a la imagen superior: debajo de cada dirección */
     .boton-ceremonia { left: 31%; top: 29%; }
     .boton-recepcion { left: 71%; top: 45%; }
 
-    /* FORMULARIO RSVP INTEGRADO (INDEX 2 CON COLORES Y ESTILO DE INDEX 1) */
+    /* Asistencia limpia, sin marcos ni tarjetas alrededor */
     .rsvp-container-wrapper,
     .rsvp-container,
     .rsvp-tarjeta,
@@ -256,296 +788,178 @@
     .recuperar-container {
       width: 100%;
       max-width: 100%;
-      background: transparent;
-      border: 0;
-      border-radius: 0;
-      box-shadow: none;
-      backdrop-filter: none;
+      background: transparent !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
     }
-
     .rsvp-container-wrapper {
-      padding: 30px 20px 48px;
-      font-family: 'Montserrat', sans-serif;
-      color: #45433D;
+      padding: 30px 20px 48px !important;
+      font-family: 'Montserrat', sans-serif !important;
+      color: #45433D !important;
       text-transform: uppercase;
-      line-height: normal;
     }
-
-    .rsvp-tarjeta {
-      padding: 8px 0;
+    .rsvp-tarjeta { padding: 8px 0 !important; }
+    .tarjeta-integrante {
+      padding: 16px 0 !important;
+      margin: 0 0 16px !important;
     }
-
     .rsvp-container *,
     .rsvp-container-wrapper * {
-      font-family: 'Montserrat', sans-serif;
-      text-transform: uppercase;
+      font-family: 'Montserrat', sans-serif !important;
+      text-transform: uppercase !important;
       letter-spacing: .7px;
     }
-
-    .selector-cantidad {
-      margin-bottom: 20px;
-      text-align: center;
-    }
-
-    .selector-cantidad label {
-      display: block;
-      font-size: 12px;
-      color: #45433D;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    select {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 0;
-      border: 1px solid #B8B39E;
-      background: transparent;
-      outline: none;
-      color: #45433D;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    select:focus {
-      border-color: #767B39;
-    }
-
-    .tarjeta-integrante {
-      padding: 16px 0;
-      margin: 0 0 16px;
-      animation: fadeIn 0.3s ease-in-out;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .tarjeta-integrante .titulo-integrante {
-      font-size: 13px;
-      color: #C85555;
-      font-weight: 600;
-      margin-bottom: 12px;
-      text-align: center;
-    }
-
     .rsvp-container input[type="text"] {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid #B8B39E;
-      border-radius: 0;
-      background: transparent;
-      color: #45433D;
-      outline: none;
-      font-size: 13px;
-      margin-bottom: 12px;
-      box-shadow: none;
+      border: 1px solid #B8B39E !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      color: #45433D !important;
+      box-shadow: none !important;
     }
-
-    .rsvp-container input[type="text"]:focus {
-      border-color: #767B39;
-    }
-
-    .opciones { display: flex; gap: 10px; }
-    .opcion { flex: 1; }
-    .opcion input { display: none; }
     .opcion label {
-      display: block;
-      text-align: center;
-      padding: 11px 5px;
-      border: 1px solid #767B39;
-      border-radius: 0;
-      cursor: pointer;
-      font-size: 11px;
-      background: transparent;
-      color: #45433D;
-      transition: .2s;
+      border: 1px solid #767B39 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      color: #45433D !important;
     }
-
     .opcion input:checked + label {
-      background: #767B39;
-      border-color: #767B39;
-      color: #ffffff;
-      font-weight: 600;
-      outline: none;
+      background: #767B39 !important;
+      color: #fff !important;
     }
-
-    .boton-rsvp,
-    .btn-secundario,
-    .boton-descargar {
-      width: 100%;
-      border: 1px solid #242424;
-      border-radius: 0;
-      padding: 14px 20px;
-      background: transparent;
-      color: #242424;
-      font-size: 11px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: none;
-      outline: none;
-      transition: all 0.25s ease;
+    .boton-rsvp, .btn-secundario, .boton-descargar {
+      border: 1px solid #242424 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      color: #242424 !important;
+      box-shadow: none !important;
+      font-family: 'Montserrat', sans-serif !important;
+      text-transform: uppercase !important;
+      letter-spacing: 1px !important;
     }
-
-    .boton-rsvp {
-      margin-top: 15px;
-    }
-
-    .boton-descargar {
-      margin-top: 12px;
-    }
-
-    .boton-rsvp:hover,
-    .btn-secundario:hover,
-    .boton-descargar:hover {
-      background: #767B39;
-      border-color: #767B39;
-      color: #ffffff;
-    }
-
-    .boton-rsvp:disabled,
-    .btn-secundario:disabled,
-    .boton-descargar:disabled {
-      opacity: .6;
-      cursor: not-allowed;
-    }
-
     .mensaje-rsvp {
-      display: none;
-      text-align: center;
-      margin-top: 14px;
-      padding: 12px;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      color: #767B39;
-      box-shadow: none;
-      font-size: 12px;
-      line-height: 1.5;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      color: #767B39 !important;
+      box-shadow: none !important;
+    }
+    .recuperar-container { padding-top: 22px !important; }
+    .recuperar-titulo, .recuperar-subtitulo { color: #45433D !important; }
+    .contenido-pase {
+      border: 1px solid #767B39 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
     }
 
-    .mensaje-rsvp.visible { display: block; }
+    /* DISEÑO NUEVO DEL PASE: monocromático, elegante y suave */
+    @import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap');
 
-    .lista-pases { display: none; margin-top: 25px; }
-    .lista-pases.visible { display: block; }
-
-    .tarjeta-pase-individual { margin-bottom: 30px; }
-
-    /* DISEÑO DEL PASE DE INDEX 1 */
     .contenido-pase {
-      position: relative;
-      width: 100%;
-      text-align: center;
-      border: 1px solid rgba(139, 157, 119, .58);
-      border-radius: 3px;
-      color: #111;
+      border: 1px solid rgba(139, 157, 119, .58) !important;
+      border-radius: 3px !important;
+      color: #111 !important;
       background-image:
         linear-gradient(rgba(255,255,255,.58), rgba(255,255,255,.58)),
-        url('./fondo/fondo.jpg');
-      background-position: center center;
-      background-size: cover;
-      background-repeat: no-repeat;
+        url('./fondo/fondo.jpg') !important;
+      background-position: center center !important;
+      background-size: cover !important;
+      background-repeat: no-repeat !important;
       backdrop-filter: blur(2px);
       -webkit-backdrop-filter: blur(2px);
-      box-shadow: 0 8px 24px rgba(104, 128, 91, .10);
+      box-shadow: 0 8px 24px rgba(104, 128, 91, .10) !important;
       font-family: 'Lora', serif !important;
-      padding: 36px 22px 27px;
-      text-transform: none !important;
-    }
-
-    .contenido-pase * {
-      font-family: 'Lora', serif !important;
-      text-transform: none !important;
+      padding: 36px 22px 27px !important;
     }
 
     .pase-adorno {
-      color: #111;
-      font-size: 15px;
-      margin-bottom: 9px;
+      color: #111 !important;
+      font-size: 15px !important;
+      margin-bottom: 9px !important;
     }
 
     .pase-titulo {
-      color: #111;
-      font-size: 25px;
-      font-weight: 500;
-      letter-spacing: 2.2px;
-      text-transform: uppercase !important;
-      margin: 0 0 10px;
+      color: #111 !important;
+      font-family: 'Lora', serif !important;
+      font-size: 25px !important;
+      font-weight: 500 !important;
+      letter-spacing: 2.2px !important;
+      text-transform: uppercase;
     }
 
     .pase-linea {
-      width: 68px;
-      height: 1px;
-      background: rgba(105, 126, 91, .48);
-      margin: 0 auto 19px;
+      width: 68px !important;
+      height: 1px !important;
+      background: rgba(105, 126, 91, .48) !important;
+      margin: 0 auto 19px !important;
     }
 
     .pase-nombre {
-      color: #111;
-      font-size: 25px;
-      font-weight: 600;
-      letter-spacing: .2px;
-      margin: 12px 0 8px;
+      color: #111 !important;
+      font-family: 'Lora', serif !important;
+      font-size: 25px !important;
+      font-weight: 600 !important;
+      letter-spacing: .2px !important;
+      margin: 12px 0 8px !important;
     }
 
     .pase-indicador {
-      display: inline-block;
-      margin-top: 10px;
-      color: #111;
-      background: rgba(211, 225, 200, .72);
-      border: 1px solid rgba(139, 157, 119, .48);
-      border-radius: 2px;
-      padding: 7px 13px;
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 1.2px;
-      text-transform: uppercase !important;
+      color: #111 !important;
+      background: rgba(211, 225, 200, .72) !important;
+      border: 1px solid rgba(139, 157, 119, .48) !important;
+      border-radius: 2px !important;
+      padding: 7px 13px !important;
+      font-family: 'Lora', serif !important;
+      font-size: 10px !important;
+      font-weight: 500 !important;
+      letter-spacing: 1.2px !important;
     }
 
     .pase-intransferible {
-      color: #222;
-      border-top: 1px solid rgba(0,0,0,.28);
-      font-size: 11px;
+      color: #222 !important;
+      border-top: 1px solid rgba(0,0,0,.28) !important;
+      font-family: 'Lora', serif !important;
+      font-size: 11px !important;
       font-style: italic;
-      line-height: 1.55;
-      margin-top: 21px;
-      padding-top: 12px;
+      line-height: 1.55 !important;
+      margin-top: 21px !important;
     }
 
-    /* SECCIÓN RECUPERAR PASE */
-    .recuperar-container {
-      margin-top: 30px;
-      padding-top: 22px;
-      border-top: 1px dashed #EAA624;
+
+
+    /* Selector de cantidad integrado a la paleta de la invitación */
+    .selector-cantidad {
+      margin: 0 0 24px;
       text-align: center;
     }
-
-    .recuperar-titulo {
-      font-size: 13px;
-      font-weight: 600;
-      color: #45433D;
-      margin-bottom: 8px;
-    }
-
-    .recuperar-subtitulo {
+    .selector-cantidad label {
+      display: block;
+      margin-bottom: 10px;
+      color: #C85555;
+      font-family: 'Montserrat', sans-serif;
       font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+    }
+    .selector-cantidad select {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #767B39;
+      border-radius: 0;
+      background: #fffefa;
       color: #45433D;
-      margin-bottom: 15px;
-      line-height: 1.5;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      letter-spacing: .5px;
+      outline: none;
+    }
+    .selector-cantidad select:focus {
+      border-color: #C85555;
+      box-shadow: 0 0 0 2px rgba(200,85,85,.10);
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .reveal-section, .envelope-card, .envelope-container::after {
-        opacity: 1 !important;
-        filter: none !important;
-        transform: none !important;
-        animation: none !important;
-        transition: none !important;
-      }
-    }
   </style>
 </head>
 
@@ -572,39 +986,33 @@
             <img src="vestimenta.png" alt="Vestimenta">
         </div>
 
-        <!-- 4. FORMULARIO DE ASISTENCIA (INDEX 2) -->
+
+        <!-- FORMULARIO DE ASISTENCIA: SIEMPRE AL FINAL -->
         <div class="rsvp-container-wrapper reveal-section anim-rsvp">
             <div class="rsvp-container">
                 <div class="rsvp-tarjeta">
                     <div id="formularioCampos">
                         <div class="selector-cantidad">
-                          <label for="selectCantidad">¿Cuántos asistentes confirmarán?</label>
-                          <select id="selectCantidad" onchange="generarCampos(parseInt(this.value))">
-                            <option value="1" selected>1 Persona</option>
-                            <option value="2">2 Personas</option>
-                          </select>
+                            <label for="selectCantidad">¿Cuántos asistentes confirmarán?</label>
+                            <select id="selectCantidad" onchange="generarCampos(parseInt(this.value, 10))"></select>
                         </div>
-
                         <div id="contenedorIntegrantes"></div>
                         <button class="boton-rsvp" id="botonEnviar" onclick="enviarRegistro()">Confirmar respuestas</button>
                     </div>
-
                     <div id="mensaje" class="mensaje-rsvp"></div>
                     <div id="listaPases" class="lista-pases"></div>
-
                     <div class="recuperar-container">
                         <div class="recuperar-titulo">¿Olvidaste descargar tu pase o lo borraste?</div>
                         <div class="recuperar-subtitulo">Escribe tu nombre para volver a recuperar tu pase confirmado:</div>
-                        
                         <input type="text" id="busquedaNombre" placeholder="Tu nombre o apellidos..." autocomplete="off">
                         <button class="btn-secundario" id="btnBuscarPase" onclick="buscarPaseConfirmado()">Recuperar mi pase</button>
-                        
                         <div id="mensajeBusqueda" class="mensaje-rsvp" style="margin-top: 15px;"></div>
                         <div id="listaPasesBuscados" class="lista-pases"></div>
                     </div>
                 </div>
             </div>
         </div>
+
 
     </div>
 
@@ -686,8 +1094,13 @@
         revealElements.forEach(el => observer.observe(el));
     }
 
-    /* LÓGICA DEL FORMULARIO RSVP (DE INDEX 2) */
+    document.addEventListener("DOMContentLoaded", () => {
+        initScrollAnimations();
+    });
+
+
     const API_URL = "https://script.google.com/macros/s/AKfycbzKMbIPsKNYaAhO5_7rbC1PMcES0_LkzuioQZfwcjMs6QgqpVKaLJJqr5yxjmS9FHv33Q/exec";
+    let maxPasesPermitidos = 2;
     let cantidadAsistentesActual = 1;
     let enviando = false;
 
@@ -695,7 +1108,7 @@
       cantidadAsistentesActual = cantidad;
       const contenedor = document.getElementById('contenedorIntegrantes');
       if (!contenedor) return;
-      
+
       contenedor.innerHTML = '';
       for (let i = 1; i <= cantidad; i++) {
         const div = document.createElement('div');
@@ -721,7 +1134,22 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      initScrollAnimations();
+      const urlParams = new URLSearchParams(window.location.search);
+      const pasesParam = parseInt(urlParams.get('pases'), 10);
+      if (!isNaN(pasesParam) && pasesParam > 0) {
+        maxPasesPermitidos = pasesParam;
+      }
+
+      const selector = document.getElementById('selectCantidad');
+      if (selector) {
+        selector.innerHTML = '';
+        for (let i = 1; i <= maxPasesPermitidos; i++) {
+          const opcion = document.createElement('option');
+          opcion.value = String(i);
+          opcion.textContent = `${i} ${i === 1 ? 'Persona' : 'Personas'}`;
+          selector.appendChild(opcion);
+        }
+      }
       generarCampos(1);
     });
 
@@ -730,6 +1158,8 @@
         const callback = 'cb_' + Date.now() + '_' + Math.floor(Math.random() * 9999);
         const script = document.createElement('script');
         const query = new URLSearchParams({ ...parametros, callback });
+        
+        // Timeout de 25 segundos
         const tiempo = setTimeout(() => { limpiar(); reject("Tiempo agotado"); }, 25000);
 
         window[callback] = function(data) {
@@ -801,7 +1231,7 @@
           return;
         }
 
-        mostrarMensaje('¡Gracias por confirmar! A continuación tienes tus pases individuales en caso de llegar en diferente horario al evento:');
+        mostrarMensaje('¡Gracias por confirmar! A continuación tienes tu pase de entrada:');
 
         listaPases.className = 'lista-pases visible';
         listaPases.innerHTML = '';
@@ -816,10 +1246,11 @@
       } finally {
         enviando = false;
         boton.disabled = false;
-        boton.textContent = 'Confirmar respuestas';
+        boton.textContent = 'Confirmar respuesta';
       }
     }
 
+    /* BUSCAR Y RECUPERAR PASE */
     async function buscarPaseConfirmado() {
       const input = document.getElementById('busquedaNombre');
       const texto = input.value.trim();
@@ -935,10 +1366,10 @@
     }
 
     function escapar(texto) {
-      return String(texto).replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/'/g, ''');
+      return String(texto).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/'/g, '&#39;');
     }
+
 </script>
 
 </body>
 </html>
-         
